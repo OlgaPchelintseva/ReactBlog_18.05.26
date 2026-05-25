@@ -1,10 +1,9 @@
 import { Navigate, useLocation } from "react-router-dom";
 import {useAuth} from '../context/AuthContext';
 
-function ProtectrdRouter({children}){
-    const location = useLocation(); // запсываем, откуда пришел пользователь
-    const currentUser = useAuth();
-
+function ProtectedRouter({children}){
+    const location = useLocation(); // записываем, откуда пришел пользователь
+    const { currentUser } = useAuth();
     // ЕСЛИ НЕ АВТОРИЗОВАН
 
     if (!currentUser){
@@ -14,4 +13,4 @@ function ProtectrdRouter({children}){
     // ЕСЛИ АВТОРИЗОВАН, возвращаем дочерний компонент (dashboard)
     return children;
 };
-export default ProtectrdRouter;
+export default ProtectedRouter;
