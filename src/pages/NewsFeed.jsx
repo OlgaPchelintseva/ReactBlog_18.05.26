@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-
+import { useAuth } from "../context/AuthContext";
 // http://localhost/news?search=react&category=frontend
 
 
@@ -29,6 +29,8 @@ const ARTICLES_DATA = [
 ]
 
 function NewsFeed (){
+    const { currentUser } = useAuth();
+
     const [articles, setArticles] = useState([]);
     
     useEffect(() => {
@@ -39,6 +41,7 @@ function NewsFeed (){
             localStorage.setItem('blog_articles', JSON.stringify(ARTICLES_DATA));
         }
     }, []);
+
     // useSearchParams - позволяет доставать параметры url
     const [searchParams, setSearchParams] = useSearchParams();
     // достаем текущее значение фильтра
@@ -73,7 +76,7 @@ function NewsFeed (){
     }
 
     // фильтрация на основе полученных значений
-    const filteredArticles = ARTICLES_DATA.filter((article) => {
+    const filteredArticles = articles.filter((article) => {
         // в нижнем регистре, в описании или в названии //includes - должен включать
         const matchesSearch = article.title.toLowerCase().includes(searchQuery.toLowerCase()) || article.description.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesCategory = categoryQuery === '' || article.category === categoryQuery;
@@ -87,6 +90,12 @@ function NewsFeed (){
     return (
         <>
             <h1>Лента свежих новостей</h1>
+            {/* КНОПКА ДОБАВЛЕНИЯ, ЕСЛИ ПОЛЬЗОВАТЕЛЬ АВТОРИЗОВАН */}
+            { currentUser && (
+                <Link to="/dashboard/create-article">
+                    + Создать статью
+                </Link>
+            )}
             {/* БЛОК ФИЛЬТРОВ И ПОИСКА*/}
             <div style={{
                 display: 'flex',
@@ -126,10 +135,16 @@ function NewsFeed (){
                 {filteredArticles.length > 0 ? (
                     filteredArticles.map((article) => (
                         <article key={article.id}>
+                            <span>{article.authorName}</span>
                             <h2>{article.title}</h2>
                             <h2>{article.description}</h2>
                             <span>{article.category.toUpperCase()} </span>
                             <Link to={`/news/${article.id}`}>Читать полностьтю...</Link>
+                            { currentUser && currentUser.id === article.authorId && (
+                                <Link to={`/dashboard/edit-article/${article.id}`}>
+                                    Редактировать
+                                </Link>
+                            )}
                         </article>
                     ))
                 ) : (

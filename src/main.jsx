@@ -11,9 +11,11 @@ import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ArticleForm from './pages/ArticleEdit';
 
 import ProtectedRouter from './layouts/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
+
 
 createRoot(document.getElementById('root')).render(
   <AuthProvider>
@@ -27,13 +29,15 @@ createRoot(document.getElementById('root')).render(
         <Route path='/' element={<BlogLayout />} >
           <Route path='news' element={<NewsFeed />} />
           <Route path='about' element={<About />} />
-          <Route path='news/:articleID' element={<ArticlePage />} /> {/* news/42  news/js-article*/}
+          <Route path='news/:articleId' element={<ArticlePage />} /> {/* news/42  news/js-article*/}
           <Route path='login' element={<Login />} />
           <Route path='register' element={<Register />} />
           {/* ЗАЩИЩЕННЫЙ РОУТ КАБИНЕТА */}
           <Route path='dashboard' element={<ProtectedRouter><Dashboard /></ProtectedRouter>} >
             <Route path='profile' element={<Profile />} />      {/* /dachboard/profile */} 
             <Route path='settings' element={<Settings />} />  {/* /dachboard/settings */}
+            <Route path='create-article' element={<ArticleForm />} />     {/* /dachboard/create-article */}
+            <Route path='edit-article/:articleId' element={<ArticleForm />} />   {/* /dachboard/edit-article/:articleid */}
           </Route>
         </Route>
         <Route path='*' element={<NotFound />} />
