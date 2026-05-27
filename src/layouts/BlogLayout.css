@@ -3,7 +3,7 @@
     color: #ccc;
 }
 
-.nav-link .active{
+.nav-link.active{
     color: red;
     font-weight: bold
 }
