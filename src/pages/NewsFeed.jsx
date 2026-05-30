@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import ArticleDelete from "./ArticleDelete";
 // http://localhost/news?search=react&category=frontend
 
 
@@ -87,6 +88,11 @@ function NewsFeed (){
         setSearchParams({}); // передаем пустой объект, URL становится чистым, все параметры сброшены, вернется в /news
     }
 
+    const updateArticlesList = () => {
+        const savedArticles = localStorage.getItem('blog_articles');
+        if (savedArticles){setArticles(JSON.parse(savedArticles));}
+    };
+
     return (
         <>
             <h1>Лента свежих новостей</h1>
@@ -139,12 +145,16 @@ function NewsFeed (){
                             <h2>{article.title}</h2>
                             <h2>{article.description}</h2>
                             <span>{article.category.toUpperCase()} </span>
-                            <Link to={`/news/${article.id}`}>Читать полностьтю...</Link>
+                            <Link to={`/news/${article.id}`}>Читать полностью...</Link>
                             { currentUser && currentUser.id === article.authorId && (
-                                <Link to={`/dashboard/edit-article/${article.id}`}>
-                                    Редактировать
-                                </Link>
+                                <>
+                                    <Link to={`/dashboard/edit-article/${article.id}`}>
+                                        Редактировать
+                                    </Link>
+                                    <ArticleDelete articleId={article.id} onArticleDeleted={updateArticlesList}/>
+                                </>
                             )}
+                            
                         </article>
                     ))
                 ) : (

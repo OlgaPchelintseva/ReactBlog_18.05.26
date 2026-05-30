@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import ArticleDelete from "./ArticleDelete";
 
 function ArticleForm(){
     const { currentUser } = useAuth();
@@ -85,6 +86,7 @@ function ArticleForm(){
                     type="button"
                     onClick={() => {navigate(-1);}}
                 >Отмента</button>
+                <ArticleDelete articleId={articleId}/>
             </form>
         </div>
     );
